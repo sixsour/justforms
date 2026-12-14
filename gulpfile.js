@@ -4,7 +4,7 @@ var gulp = require("gulp");
 var plumber = require("gulp-plumber");
 var postcss = require("gulp-postcss");
 var rename = require("gulp-rename");
-var sass = require("gulp-sass");
+var sass = require("gulp-sass")(require("sass"));
 var uglify = require('gulp-uglify');
 var concat = require('gulp-concat');
 
@@ -19,7 +19,7 @@ function css() {
     return gulp
         .src("./sass/**/*.sass")
         .pipe(plumber())
-        .pipe(sass({ outputStyle: "expanded" }))
+        .pipe(sass({ style: "expanded" }))
         .pipe(gulp.dest("./css/"))
         .pipe(rename({ suffix: ".min" }))
         .pipe(postcss([autoprefixer(), cssnano()]))
